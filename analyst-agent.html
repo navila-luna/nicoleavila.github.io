@@ -6,7 +6,7 @@
   <title>Analyst Agent — Nicole Avila</title>
   <link rel="stylesheet" href="navigationBar.css"><link rel="stylesheet" href="case-study.css">
 </head>
-<body class="case-page">
+<body class="case-page analyst-page">
   <header>
     <a class="logo" href="./index.html" aria-label="Nicole Avila, home"><b>Nicole Avila</b></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
@@ -23,61 +23,35 @@
     </section>
     <div class="case-layout">
       <aside class="case-toc" aria-label="Case study contents"><p>On this page</p><ol>
-        <li><a href="#overview">Overview</a></li><li><a href="#question">Research questions</a></li><li><a href="#methods">Methods</a></li><li><a href="#results">Emerging insight</a></li><li><a href="#media">Demos</a></li>
+        <li><a href="#idea">Idea &amp; motivation</a></li><li><a href="#methods">Methods</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#media">Demos</a></li>
       </ol></aside>
       <article class="case-content">
-        <section class="case-section" id="overview"><p class="case-section-label">1 · Overview</p><p>Analyst Agent is a side project I developed outside of work to explore retrieval-augmented generation (RAG), Model Context Protocol (MCP), and AI agent orchestration through a document question-answering system.</p><p>What began as an opportunity to learn these technologies evolved into an investigation of how a software engineer’s design decisions shape an AI agent’s behavior. Through systematic testing, I discovered that retrieving relevant information didn’t necessarily mean the agent had enough evidence to answer a question completely. This challenged my initial assumptions and led me to expand its capabilities beyond similarity-based search.</p><p>The project also reinforced how crucial software engineering principles are when building AI systems. Understanding product requirements and anticipating how they might evolve is critical before choosing an architecture or implementing features. For instance, answering a straightforward factual question presents different challenges from generating test questions across more than ten documents.</p><p>What I enjoyed most was seeing how these engineering decisions influence an agent’s behavior. Building intelligent systems isn’t simply about giving models more capabilities; it requires human judgment to understand the problem, evaluate limitations, and make thoughtful design decisions. In this sense, an agent carries a <strong>“human fingerprint”</strong>: its behavior reflects the assumptions, priorities, and design principles of the engineers behind it.</p><p>In all, this experience has deepened my interest in AI research, particularly in how we evaluate intelligent agents and understand the influence of human decisions on their capabilities.</p></section>
-        <section class="case-section" id="question">
-          <p class="case-section-label">2 · Research questions</p>
-          <h3>Primary question</h3>
-          <p class="question">How do retrieval strategies, document representation, and agent orchestration affect the relevance and completeness of evidence available to an AI agent?</p>
-          <p>I initially investigated how document chunking, embedding similarity, retrieval limits, and search decisions influenced the information retrieved by Analyst Agent. Although the system generally performed well with a small document collection, benchmarking revealed that relevant passages did not always provide sufficient context for more complex requests.</p>
-          <p>A factual lookup might be answered using a few semantically similar chunks, while a cross-document comparison or creative synthesis task requires broader coverage, explicit document selection, and integration of information across sources.</p>
-          <h3>Emerging question</h3>
-          <p class="question">How can we design agent-computer interfaces that enable AI agents to select appropriate information-access strategies based on the user’s task?</p>
-        </section>
+        <section class="case-section" id="idea"><p class="case-section-label">1 · Idea &amp; Motivation</p><p>Analyst Agent started as a personal project to build an AI chatbot that answers questions based on files a user provides. Initially, I wanted to learn about RAG. As I became curious about its ability to answer increasingly complex questions, the project expanded into exploring MCP, agent orchestration, and systematic testing.</p></section>
         <section class="case-section" id="methods">
-          <p class="case-section-label">3 · Implementation and research methods</p>
-          <p>Analyst Agent began as a self-directed exploration of RAG, MCP, and AI agent orchestration. For the first MVP, I developed a document question-answering system that combines semantic retrieval with an agentic SEARCH/ANSWER loop.</p>
+          <p class="case-section-label">2 · Implementation and research methods</p>
+          <p>I built the system using Python, FastAPI, ChromaDB, React, MCP, and MiniLM embeddings. I then tested the agent’s ability to respond to different types of questions:</p>
+          <ul><li>Direct context-based questions</li><li>Paraphrased questions</li><li>Multi-part questions</li><li>Conditional questions</li><li>Ambiguous questions</li><li>Questions involving contradictory information</li><li>Questions requiring reasoning across documents</li></ul>
           <h3>System architecture</h3>
-          <figure class="media-item diagram-item">
+          <figure class="media-item diagram-item system-architecture-diagram">
             <a class="diagram-link" href="./Images/techStackAnalystAgent.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Analyst Agent system architecture diagram at full size"><img src="./Images/techStackAnalystAgent.png" alt="Analyst Agent system architecture connecting the React frontend, FastAPI, PostgreSQL, the Analyst Agent, MCP tools, the document repository, and ChromaDB" loading="lazy"></a>
-            <figcaption>System architecture connecting the application, agent, MCP tools, and document stores. Select the diagram to open it at full size.</figcaption>
           </figure>
-          <p>To investigate the emerging question, I expanded the agent’s read-only MCP interface beyond semantic search to include document discovery and ordered reading. This gives the agent multiple ways to access information while preserving explicit execution and resource constraints.</p>
-          <div class="process-grid process-grid-three tool-grid">
-            <div class="process-card"><h3><code>list_documents</code></h3><p>Discover which documents are available before selecting sources.</p></div>
-            <div class="process-card"><h3>Semantic search</h3><p>Retrieve passages that are similar to a targeted query.</p></div>
-            <div class="process-card"><h3><code>read_document</code></h3><p>Retrieve ordered chunks for broader document coverage.</p></div>
-          </div>
           <h3>Agent orchestration</h3>
-          <figure class="media-item diagram-item">
-            <a class="diagram-link" href="./Images/AgentOrchestration.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Analyst Agent orchestration diagram at full size"><img src="./Images/AgentOrchestration.png" alt="Agent orchestration organized around controls, reasoning, and capabilities" loading="lazy"></a>
-            <figcaption>Orchestration brings together controls, reasoning state, and the capabilities exposed to the agent.</figcaption>
-          </figure>
-          <h3>The agentic loop</h3>
-          <figure class="media-item diagram-item">
-            <a class="diagram-link" href="./Images/AgenticLoopAnalystAgent.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Analyst Agent loop diagram at full size"><img src="./Images/AgenticLoopAnalystAgent.png" alt="Agentic loop showing how the system chooses an action, gathers information, returns an answer, or stops safely when a limit is reached" loading="lazy"></a>
-            <figcaption>The agent can search, list, or read when it needs more information, then add the observation to its state and choose its next action.</figcaption>
-          </figure>
+          <p>I expanded the agent’s capabilities beyond semantic search to include document discovery and ordered reading. This allows the agent to choose different retrieval strategies depending on the question.</p>
+          <p>While testing, I discovered that it would successfully answer more complex questions but fail to answer easy, direct-text questions. In essence, the agent mimicked the idea of “overthinking.” I introduced guardrails to limit tool usage and prevent excessive retrieval.</p>
+          <div class="orchestration-diagrams">
+            <figure class="media-item diagram-item">
+              <a class="diagram-link" href="./Images/AgentOrchestration.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Analyst Agent orchestration diagram at full size"><img src="./Images/AgentOrchestration.png" alt="Agent orchestration organized around controls, reasoning, and capabilities" loading="lazy"></a>
+              <figcaption>Orchestration brings together controls, reasoning state, and the capabilities exposed to the agent.</figcaption>
+            </figure>
+            <figure class="media-item diagram-item loop-diagram">
+              <a class="diagram-link" href="./Images/AgenticLoopAnalystAgent.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Analyst Agent loop diagram at full size"><img src="./Images/AgenticLoopAnalystAgent.png" alt="Agentic loop showing how the system chooses an action, gathers information, returns an answer, or stops safely when a limit is reached" loading="lazy"></a>
+              <figcaption>The agent can search, list, or read when it needs more information, then add the observation to its state and choose its next action.</figcaption>
+            </figure>
+          </div>
         </section>
-        <section class="case-section" id="results">
-          <p class="case-section-label">4 · Emerging insight</p>
-          <p>During preliminary benchmarking, I observed that Analyst Agent generally retrieved relevant information successfully from a small document collection. However, some requests exposed limitations that could not be resolved simply by improving similarity scores or increasing the number of retrieved chunks.</p>
-          <p>The original pipeline was built around an assumption: <strong>a user’s question can be answered using a small set of independently retrieved document chunks.</strong> While this approach is effective for targeted factual lookups, more complex requests may require a fundamentally different information-access strategy.</p>
-          <div class="evidence-note"><p><strong>Example request:</strong> <em>“Review these two case studies and generate three original discussion questions based on the arguments presented.”</em></p></div>
-          <p>This task requires capabilities beyond conventional top-k semantic retrieval:</p>
-          <ol class="insight-list">
-            <li><strong>Explicit document selection:</strong> Identify and use both requested documents rather than allowing semantic similarity to determine which sources are represented.</li>
-            <li><strong>Broad evidence coverage:</strong> Understand the major arguments and supporting points across both documents, not only passages that resemble the query.</li>
-            <li><strong>Cross-document synthesis:</strong> Identify connections, contrasts, and tensions between ideas presented in different sources.</li>
-            <li><strong>Creative generation:</strong> Produce an original interpretation or set of questions when appropriate. An overly restrictive evidence-grounding prompt could prevent legitimate synthesis.</li>
-            <li><strong>Coverage validation:</strong> Verify that the response meaningfully incorporates evidence from both documents instead of assuming that referencing them guarantees adequate coverage.</li>
-          </ol>
-          <p>Related challenges appear in document comparison, comprehensive information extraction, external research, and creative transformation—tasks that may require balanced source representation, completeness checks, source verification, or understanding a document as a whole.</p>
-        </section>
+        <section class="case-section" id="lessons"><p class="case-section-label">3 · Lessons</p><p>Overall, I found it particularly interesting how the type of question influenced the amount of capabilities and space an agent needed. This project helped me better understand the relationship between how information is stored, retrieved, and interpreted by a model.</p></section>
         <section class="case-section" id="media">
-          <p class="case-section-label">5 · Demos</p>
+          <p class="case-section-label">4 · Demos</p>
           <p>These recordings show how Analyst Agent handles a direct document question, a question that requires additional searching to gather enough context, and a request that reads across multiple sources before generating new material grounded in those documents.</p>
           <div class="media-grid analyst-demo-grid">
             <figure class="media-item analyst-demo-item">
